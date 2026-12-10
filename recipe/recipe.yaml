@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "7.3.0"
+  version: "7.4.0"
   python_check_max: "3.14"
   cov_fail_under: "72"
   pytest_skip: |-
@@ -25,7 +25,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/d/devpi-client/devpi_client-${{ version }}.tar.gz
-  sha256: 03eda8adb28c2974de00bfd7186ad5a978e46adaca7bc957231f2dfa489abec7
+  sha256: 4fa32d491821929fd9c5aa9a222ecf9c379bf6f7207ec7908bc0addc50ca6b51
 
 build:
   number: 0
