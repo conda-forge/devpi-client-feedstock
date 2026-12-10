@@ -18,6 +18,30 @@ context:
     test_token
     test_upload
     test_wheels_and_sdist
+    test_create_index_base_not_exists
+    test_create_index_base_empty
+    test_create_index_base_invalid
+    test_create_index_default_allowed
+    test_create_index_and_acls
+    test_create_with_invalid_type
+    test_modify_type_not_allowed
+    test_whitelist_setting
+    test_root_cannot_modify_unknown_user
+    test_root_not_deleteable
+    test_delete_not_existent_user
+    test_password_setting_admin
+    test_create_and_delete_mirror_index
+    test_missing_package
+    test_no_releases
+    test_releases
+    test_download_release_error
+    test_download_release
+    test_deleted_package
+    test_releases_urlquoting
+    test_releases_urlquoting_hash
+    test_logoff
+    test_logout
+    test_delete_root_forbidden
 
 package:
   name: devpi-client
