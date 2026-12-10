@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   version: "7.4.0"
-  python_check_max: "3.14"
+  python_check_max: "3.15"
   cov_fail_under: "72"
   pytest_skip: |-
     test_build_docs
@@ -24,14 +24,14 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/d/devpi-client/devpi_client-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/d/devpi-client/devpi_client-${{ version }}.tar.gz
   sha256: 4fa32d491821929fd9c5aa9a222ecf9c379bf6f7207ec7908bc0addc50ca6b51
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
   python:
     entry_points:
       - devpi = devpi.main:main
@@ -41,6 +41,7 @@ requirements:
     - pip
     - python ${{ python_min }}.*
     - setuptools
+    - setuptools-changelog-shortener
   run:
     - check-manifest >=0.28
     - colorama
@@ -52,9 +53,13 @@ requirements:
     - python >=${{ python_min }}
     - python-build >=0.7.0
     - requests >=2.3.0
-    - tomli
 
 tests:
+  - package_contents:
+      strict: true
+      site_packages:
+        - devpi/**
+        - devpi-${{ version }}.dist-info/**
   - python:
       imports: devpi
       pip_check: true
@@ -64,7 +69,8 @@ tests:
   - files:
       source:
         - pyproject.toml
-        - testing/
+        - testing/**
+        - tox.ini
     requirements:
       run:
         - pytest-cov
