@@ -57,9 +57,11 @@ requirements:
 tests:
   - package_contents:
       strict: true
+      files:
+        - etc/conda/test-files/devpi-client/**
       site_packages:
         - devpi/**
-        - devpi-${{ version }}.dist-info/**
+        - devpi_client-${{ version }}.dist-info/**
   - python:
       imports: devpi
       pip_check: true
