@@ -2,8 +2,8 @@
 schema_version: 1
 
 context:
-  version: "7.3.0"
-  python_check_max: "3.14"
+  version: "7.4.0"
+  python_check_max: "3.15"
   cov_fail_under: "72"
   pytest_skip: |-
     test_build_docs
@@ -18,20 +18,44 @@ context:
     test_token
     test_upload
     test_wheels_and_sdist
+    test_create_index_base_not_exists
+    test_create_index_base_empty
+    test_create_index_base_invalid
+    test_create_index_default_allowed
+    test_create_index_and_acls
+    test_create_with_invalid_type
+    test_modify_type_not_allowed
+    test_whitelist_setting
+    test_root_cannot_modify_unknown_user
+    test_root_not_deleteable
+    test_delete_not_existent_user
+    test_password_setting_admin
+    test_create_and_delete_mirror_index
+    test_missing_package
+    test_no_releases
+    test_releases
+    test_download_release_error
+    test_download_release
+    test_deleted_package
+    test_releases_urlquoting
+    test_releases_urlquoting_hash
+    test_logoff
+    test_logout
+    test_delete_root_forbidden
 
 package:
   name: devpi-client
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/d/devpi-client/devpi_client-${{ version }}.tar.gz
-  sha256: 03eda8adb28c2974de00bfd7186ad5a978e46adaca7bc957231f2dfa489abec7
+  url: https://files.pythonhosted.org/packages/source/d/devpi-client/devpi_client-${{ version }}.tar.gz
+  sha256: 4fa32d491821929fd9c5aa9a222ecf9c379bf6f7207ec7908bc0addc50ca6b51
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
   python:
     entry_points:
       - devpi = devpi.main:main
@@ -41,6 +65,7 @@ requirements:
     - pip
     - python ${{ python_min }}.*
     - setuptools
+    - setuptools-changelog-shortener
   run:
     - check-manifest >=0.28
     - colorama
@@ -52,9 +77,15 @@ requirements:
     - python >=${{ python_min }}
     - python-build >=0.7.0
     - requests >=2.3.0
-    - tomli
 
 tests:
+  - package_contents:
+      strict: true
+      files:
+        - etc/conda/test-files/devpi-client/**
+      site_packages:
+        - devpi/**
+        - devpi_client-${{ version }}.dist-info/**
   - python:
       imports: devpi
       pip_check: true
@@ -64,7 +95,8 @@ tests:
   - files:
       source:
         - pyproject.toml
-        - testing/
+        - testing/**
+        - tox.ini
     requirements:
       run:
         - pytest-cov
